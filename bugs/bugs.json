@@ -1,0 +1,82 @@
+[
+  {
+    "id": "01-broken-import",
+    "title": "Broken import after a rename",
+    "detectedBy": "shopper",
+    "file": "src/components/CartClient.tsx",
+    "find": "  findCoupon, formatPrice, lineTotal, orderTotal, servicePercentFromEnv, type Coupon,",
+    "replace": "  findCoupon, formatNaira as formatPrice, lineTotal, orderTotal, servicePercentFromEnv, type Coupon,"
+  },
+  {
+    "id": "02-wrong-env-name",
+    "title": "Wrong environment variable name",
+    "detectedBy": "shopper",
+    "file": "src/lib/price.ts",
+    "find": "  const raw = process.env.NEXT_PUBLIC_SERVICE_CHARGE_PERCENT;",
+    "replace": "  const raw = process.env.NEXT_PUBLIC_SERVICE_CHARGE;"
+  },
+  {
+    "id": "03-empty-cart-crash",
+    "title": "Crash when the cart is empty",
+    "detectedBy": "tests",
+    "file": "src/lib/price.ts",
+    "find": "  return lines.reduce((sum, line) => sum + lineTotal(line), 0);",
+    "replace": "  return lines.reduce((sum, line) => sum + lineTotal(line));"
+  },
+  {
+    "id": "04-price-nan",
+    "title": "Price shows as NaN",
+    "detectedBy": "shopper",
+    "file": "src/lib/price.ts",
+    "find": "export function lineTotal(line: CartLine): number {\n  return line.price * line.qty;\n}",
+    "replace": "export function lineTotal(line: CartLine): number {\n  return line.price * line.quantity;\n}"
+  },
+  {
+    "id": "05-checkout-button-typo",
+    "title": "Typo in the checkout button's handler",
+    "detectedBy": "shopper",
+    "file": "src/components/CartClient.tsx",
+    "find": "onClick={() => router.push(coupon ? `/checkout?coupon=${coupon.code}` : '/checkout')}",
+    "replace": "onClick={() => router.push(coupon ? `/chekout?coupon=${coupon.code}` : '/chekout')}"
+  },
+  {
+    "id": "06-api-field-renamed",
+    "title": "API route reads a field that was renamed",
+    "detectedBy": "shopper",
+    "file": "src/app/api/order/route.ts",
+    "find": "  if (!Array.isArray(body.lines) || body.lines.length === 0) {",
+    "replace": "  if (!Array.isArray(body.items) || body.items.length === 0) {"
+  },
+  {
+    "id": "07-coupon-maths",
+    "title": "Percentage coupon forgets to divide by 100",
+    "detectedBy": "tests",
+    "file": "src/lib/price.ts",
+    "find": "  const off = coupon.kind === 'percent' ? (sub * coupon.value) / 100 : coupon.value;",
+    "replace": "  const off = coupon.kind === 'percent' ? sub * coupon.value : coupon.value;"
+  },
+  {
+    "id": "08-missing-await",
+    "title": "Missing await on the order response",
+    "detectedBy": "shopper",
+    "file": "src/components/CheckoutClient.tsx",
+    "find": "    const order = (await res.json()) as { id: string };",
+    "replace": "    const order = res.json() as unknown as { id: string };"
+  },
+  {
+    "id": "09-css-hides-pay-button",
+    "title": "CSS hides the pay button",
+    "detectedBy": "shopper",
+    "file": "src/app/globals.css",
+    "find": ".btn:disabled { background: var(--night-3); color: var(--dim); cursor: not-allowed; }",
+    "replace": ".btn:disabled { background: var(--night-3); color: var(--dim); cursor: not-allowed; }\n.pay .btn-wide { display: none; }"
+  },
+  {
+    "id": "10-wrong-redirect",
+    "title": "Wrong redirect after checkout",
+    "detectedBy": "shopper",
+    "file": "src/components/CheckoutClient.tsx",
+    "find": "    router.push(`/order/${order.id}`);",
+    "replace": "    router.push(`/orders/${order.id}`);"
+  }
+]
