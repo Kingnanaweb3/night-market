@@ -23,7 +23,7 @@ export function formatPrice(naira: number): string {
 }
 
 export function lineTotal(line: CartLine): number {
-  return line.price * line.qty;
+  return line.price * line.quantity;
 }
 
 export function subtotal(lines: CartLine[]): number {
