@@ -14,7 +14,7 @@ type Body = {
 export async function POST(req: Request) {
   const body = (await req.json()) as Partial<Body>;
 
-  if (!Array.isArray(body.items) || body.items.length === 0) {
+  if (!Array.isArray(body.lines) || body.lines.length === 0) {
     return NextResponse.json({ error: 'No items in the order' }, { status: 400 });
   }
   if (!body.customerName || !body.phone) {
