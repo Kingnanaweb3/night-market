@@ -109,7 +109,7 @@ export function CartClient() {
         <button
           className="btn btn-wide"
           data-testid="checkout-button"
-            onClick={() => router.push(coupon ? `/checkout?coupon=${coupon.code}` : '/checkout')}
+            onClick={() => router.push(coupon ? `/chekout?coupon=${coupon.code}` : '/chekout')}
           >
             Go to checkout
           </button>
