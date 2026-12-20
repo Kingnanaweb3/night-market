@@ -278,7 +278,6 @@ h1, h2, h3 {
 
 .btn:hover { background: var(--lamp); }
 .btn:disabled { background: var(--night-3); color: var(--dim); cursor: not-allowed; }
-.pay .btn-wide { display: none; }
 .btn-wide { width: 100%; text-align: center; }
 
 :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
