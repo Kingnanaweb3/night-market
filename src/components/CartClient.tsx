@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useCart } from '@/lib/cart';
 import {
-  findCoupon, formatPrice, lineTotal, orderTotal, servicePercentFromEnv, type Coupon,
+  findCoupon, formatNaira as formatPrice, lineTotal, orderTotal, servicePercentFromEnv, type Coupon,
 } from '@/lib/price';
 
 export function CartClient() {
