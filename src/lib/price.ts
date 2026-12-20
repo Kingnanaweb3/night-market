@@ -61,7 +61,7 @@ export function orderTotal(args: {
 
 /** The service charge comes from the environment, so a wrong name shows up fast. */
 export function servicePercentFromEnv(): number {
-  const raw = process.env.NEXT_PUBLIC_SERVICE_CHARGE_PERCENT;
+  const raw = process.env.NEXT_PUBLIC_SERVICE_CHARGE;
   const n = Number(raw);
   if (!Number.isFinite(n)) {
     throw new Error(
